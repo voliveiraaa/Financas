@@ -21,7 +21,7 @@
   --bg:#f3f5f8; --surface:#ffffff; --surface-2:#e9edf3; --fg:#141b26; --muted:#5d6878; --line:#d9dfe8;
   --accent:#1f4fd1; --accent-ink:#ffffff; --accent-soft:#e3eafc;
   --good:#127a4a; --good-soft:#e1f3ea; --bad:#c1322b; --bad-soft:#fbe6e4; --warn:#9a6200; --warn-soft:#fbf0d9;
-  --c-blue:#2a63e0; --c-orange:#e0731f; --c-purple:#8a3ffc; --c-teal:#148a87; --c-pink:#d6336c; --c-green:#2f9e44; --c-amber:#b7791f; --c-slate:#5c6b80; --c-brown:#8a6a4f; --c-lime:#5c940d; --c-gold:#b08900;
+  --c-blue:#2a63e0; --c-orange:#e0731f; --c-purple:#8a3ffc; --c-teal:#148a87; --c-pink:#d6336c; --c-green:#2f9e44; --c-amber:#b7791f; --c-slate:#5c6b80; --c-brown:#8a6a4f; --c-lime:#5c940d; --c-gold:#b08900; --c-cyan:#0b7285;
   --font-head:"Space Grotesk",ui-sans-serif,system-ui,sans-serif;
   --font-body:"Inter",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
   --r:14px;
@@ -30,12 +30,12 @@
   --bg:#0d1118; --surface:#161c26; --surface-2:#1f2733; --fg:#e8edf5; --muted:#97a2b3; --line:#2a3340;
   --accent:#7d9dff; --accent-ink:#0d1118; --accent-soft:#1d2a4a;
   --good:#4fd18f; --good-soft:#123324; --bad:#ff7a70; --bad-soft:#3a1714; --warn:#f2b84b; --warn-soft:#33270e;
-  --c-blue:#6d97ff; --c-orange:#ff9b4f; --c-purple:#b48bff; --c-teal:#3cc7c2; --c-pink:#ff7aa8; --c-green:#69db7c; --c-amber:#f5b94a; --c-slate:#9aa8bd; --c-brown:#c9a27e; --c-lime:#a9e34b; --c-gold:#ffd43b; color-scheme:dark}}
+  --c-blue:#6d97ff; --c-orange:#ff9b4f; --c-purple:#b48bff; --c-teal:#3cc7c2; --c-pink:#ff7aa8; --c-green:#69db7c; --c-amber:#f5b94a; --c-slate:#9aa8bd; --c-brown:#c9a27e; --c-lime:#a9e34b; --c-gold:#ffd43b; --c-cyan:#66d9e8; color-scheme:dark}}
 :root[data-theme="dark"]{
   --bg:#0d1118; --surface:#161c26; --surface-2:#1f2733; --fg:#e8edf5; --muted:#97a2b3; --line:#2a3340;
   --accent:#7d9dff; --accent-ink:#0d1118; --accent-soft:#1d2a4a;
   --good:#4fd18f; --good-soft:#123324; --bad:#ff7a70; --bad-soft:#3a1714; --warn:#f2b84b; --warn-soft:#33270e;
-  --c-blue:#6d97ff; --c-orange:#ff9b4f; --c-purple:#b48bff; --c-teal:#3cc7c2; --c-pink:#ff7aa8; --c-green:#69db7c; --c-amber:#f5b94a; --c-slate:#9aa8bd; --c-brown:#c9a27e; --c-lime:#a9e34b; --c-gold:#ffd43b; color-scheme:dark}
+  --c-blue:#6d97ff; --c-orange:#ff9b4f; --c-purple:#b48bff; --c-teal:#3cc7c2; --c-pink:#ff7aa8; --c-green:#69db7c; --c-amber:#f5b94a; --c-slate:#9aa8bd; --c-brown:#c9a27e; --c-lime:#a9e34b; --c-gold:#ffd43b; --c-cyan:#66d9e8; color-scheme:dark}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 html,body{background:var(--bg)}
@@ -228,6 +228,12 @@ details.grid[open] summary{margin-bottom:8px}
 .banner.warn{background:var(--warn-soft);border-color:var(--warn)} .banner.warn b{color:var(--warn)}
 .banner.ok{background:var(--good-soft);border-color:var(--good)} .banner.ok b{color:var(--good)}
 .banner .sub{color:var(--fg);opacity:.85}
+.imp{display:grid;grid-template-columns:auto 1fr auto;gap:4px 10px;align-items:center;padding:9px 0;border-top:1px solid var(--line)}
+.imp:first-child{border-top:0}
+.imp input{width:20px;height:20px;accent-color:var(--accent)}
+.imp .t{font-weight:600;min-width:0;overflow-wrap:anywhere}
+.imp .s{grid-column:2/4;font-size:12px;color:var(--muted)}
+.implist{max-height:46vh;overflow-y:auto}
 </style>
 </head>
 <body>
@@ -253,7 +259,7 @@ details.grid[open] summary{margin-bottom:8px}
   <button data-tab="notas"><svg viewBox="0 0 24 24"><path d="M9 11l2 2 4-4"/><rect x="4" y="3" width="16" height="18" rx="2.5"/></svg>Pendências</button>
   <button data-tab="ajustes"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>Ajustes</button>
 </nav></div>
-<input type="file" id="importfile" accept=".json,application/json">
+<input type="file" id="importfile" accept=".json,application/json"><input type="file" id="csvfile" accept=".csv,text/csv,text/plain">
 
 <div id="sheet" class="sheet-bg" hidden></div>
 
@@ -293,8 +299,8 @@ function payAcc(a,m){
 }
 function planejadoTotal(a){ var t=0; a.items.forEach(function(it){ it.v.forEach(function(x){ t+=+x||0; }); }); return r2(t); }
 function guardadoTotal(a){ var t=0; a.items.forEach(function(it){ it.v.forEach(function(x,m){ if(+x && has(it.pg,m)) t+=+x; }); }); return r2(t); }
-var COLORS=["blue","orange","purple","teal","pink","green","amber","slate","brown","lime","gold"];
-var COLOR_NAMES={blue:"Azul",orange:"Laranja",purple:"Roxo",teal:"Verde-água",pink:"Rosa",green:"Verde",amber:"Amarelo",slate:"Cinza",brown:"Marrom",lime:"Verde-limão",gold:"Dourado"};
+var COLORS=["blue","orange","purple","teal","pink","green","amber","slate","brown","lime","gold","cyan"];
+var COLOR_NAMES={blue:"Azul",orange:"Laranja",purple:"Roxo",teal:"Verde-água",pink:"Rosa",green:"Verde",amber:"Amarelo",slate:"Cinza",brown:"Marrom",lime:"Verde-limão",gold:"Dourado",cyan:"Azul-petróleo"};
 function curAcc(){ return S.accounts.find(function(x){return x.id===accSel;})||S.accounts[0]; }
 function margem(){ return (S.settings && S.settings.margem!=null && isFinite(+S.settings.margem)) ? +S.settings.margem : 200; }
 function reservaMes(m){ var t=0; S.accounts.forEach(function(a){ if(a.id==="reserva") a.items.forEach(function(it){ t+=+it.v[m]||0; }); }); return r2(t); }
@@ -453,6 +459,102 @@ function migrate(d){
     if(mt) mt.items.forEach(function(it){ if(it.type==="Meta · R$ 300 por mês"){ for(var i=0;i<N6;i++) if(+it.v[i]===300) it.v[i]=100; it.type="Meta · R$ 100 por mês (aumenta quando a Pandora acabar)"; } });
     d.todo.unshift({t:"Descobrir qual cartão é do meu pai, quanto falta pagar nele e parar de usar hoje",done:false});
     d.todo.unshift({t:"Perguntar para a chefe como funciona a conta de luz e colocar o valor em Casa › Luz / água",done:false});
+  }
+  if(d.fixes.indexOf("2026-11-29b")<0){
+    d.fixes.push("2026-11-29b");
+    var N7=d.months.length, dz7=Math.max(0,d.months.indexOf("Dez/26")), jn7=d.months.indexOf("Jan/27"); if(jn7<0) jn7=Math.min(N7-1,dz7+1);
+    var z7=function(){ var a=[]; for(var i=0;i<N7;i++) a.push(0); return a; };
+    var acc7=function(id){ return d.accounts.find(function(a){return a.id===id;}); };
+    var nu7=acc7("nubank"), cx7=acc7("caixa"), ou7=acc7("outros")||d.accounts[d.accounts.length-1];
+    d.income.extrasList.forEach(function(e){ if(/^13º 1ª parcela/.test(e.desc) && +e.v===1500){ e.v=1750; e.desc="13º 1ª parcela (caiu 25/11)"; } });
+    d.accounts.forEach(function(a){ a.items=a.items.filter(function(it){ return it.name!=="Cama + colchão (restante)"; }); });
+    if(nu7){
+      if(nu7.pg.indexOf(dz7)<0) nu7.pg.push(dz7);
+      nu7.due="Vence dia 02 · fatura de dez paga em 26/11";
+      var vc=z7(); for(var i=0;i<6;i++) if(jn7+i<N7) vc[jn7+i]=(i===0?99.85:99.83);
+      nu7.items.unshift({date:"27/11",name:"Df Colchoes - Parcela 1/6",type:"Parcelado em 6x · cama + colchão (resto de R$ 599)",v:vc,pg:[]});
+      [["28/11","Cei Norte Atacadista",112.64],["28/11","Armarinho Novidades",15.90],["28/11","Embalagens Avenida",117.40],["28/11","Cappta *China Atacadis",15.00]].forEach(function(r){
+        var v=z7(); v[jn7]=r[2]; nu7.items.unshift({date:r[0],name:r[1],type:"À vista · da fatura CSV",v:v,pg:[]}); });
+    }
+    if(cx7){
+      var vb=z7(); vb[dz7]=-8.62;
+      cx7.items.push({date:"27/11",name:"Cashback da anuidade",type:"Crédito na fatura",v:vb,pg:[]});
+      cx7.due="Vence dia 08 · limite quase todo usado";
+      cx7.note="Fatura de dez: R$ 1.247,71. Limite R$ 3.000, disponível só R$ 23,34 em 27/11. Juros do rotativo: 13,10% ao mês. Nunca pague só o mínimo.";
+    }
+    if(ou7){
+      var va=z7(); va[dz7]=187.51; ou7.items.unshift({date:"27/11",name:"Armarinho Novidades (Pix)",type:"À vista · Pix de R$ 164,50 + R$ 23,01",v:va,pg:[dz7]});
+      var vl=z7(); vl[dz7]=35.99; ou7.items.unshift({date:"26/11",name:"Lavanderia (Pix)",type:"À vista · 2 Pix",v:vl,pg:[dz7]});
+    }
+    d.todo=d.todo.filter(function(t){ return !/Ver em qual cartão ficou o restante da cama/.test(t.t) && !/condomínio de novembro \(R\$ 746,10/.test(t.t); });
+    d.todo.unshift({t:"Condomínio de novembro: o extrato mostra Pix de R$ 742,50 em 05/11 (Mayara). Foi o condomínio? Se sim, está pago",done:false});
+    d.todo.unshift({t:"Pix de R$ 980 para Alan Silva Siqueira em 03/11: é do Apple Watch? Ainda tem mais para pagar para ele?",done:false});
+    d.todo.unshift({t:"Armarinho, embalagens e atacadista (R$ 448 em 27 e 28/11): é material para vender? Se for, lance o que receber em + Valor extra",done:false});
+    d.todo.unshift({t:"Confirmar o salário: o extrato mostra R$ 3.693,60 caindo em 02/10 e 03/11 (Flag Holding). O app ainda usa R$ 2.900",done:false});
+  }
+  if(d.fixes.indexOf("2026-11-29c")<0){
+    d.fixes.push("2026-11-29c");
+    var N8=d.months.length, dz8=Math.max(0,d.months.indexOf("Dez/26"));
+    var z8=function(){ var a=[]; for(var i=0;i<N8;i++) a.push(0); return a; };
+    var car8=d.accounts.find(function(a){return a.id==="carrefour";});
+    if(car8){
+      car8.name="Carrefour (do pai)";
+      car8.due="Titular Eliton O. · fecha 06/12 · vence dia 11";
+      car8.note="Cartão do seu pai: não fazer compras novas. Fatura de dez no app do banco: R$ 2.474,07 em 29/11 (antes do YouTube e do Canva, que caem em 02 e 03/12). Passar as assinaturas para o Nubank e cancelar depois da última parcela.";
+      var vc8=z8(); for(var i=0;i<10;i++) if(dz8+i<N8) vc8[dz8+i]=47.90;
+      car8.items.unshift({date:"28/11",name:"CRF 4 BSB Brasilia Sul - Parcela 1/10",type:"Parcela 1/10",v:vc8,pg:[]});
+      [["27/11","Petlove Saud (2ª cobrança)",80.91],["27/11","Uber",15.60],["26/11","Uber",25.72],["27/11","Uber",41.99],["27/11","Uber",37.50]].forEach(function(r){
+        var v=z8(); v[dz8]=r[2]; car8.items.unshift({date:r[0],name:r[1],type:"À vista",v:v,pg:[]}); });
+    }
+    d.todo=d.todo.filter(function(t){ return !/Descobrir qual cartão é do meu pai/.test(t.t); });
+    d.todo.unshift({t:"Cartão do pai (Carrefour): passar Netflix, Petlove, iCloud, YouTube, Canva e TIM para o Nubank e não comprar mais nada nele",done:false});
+    d.todo.unshift({t:"Petlove apareceu 2 vezes no Carrefour (R$ 71,92 em 20/11 e R$ 80,91 em 27/11). São 2 planos?",done:false});
+    d.todo.unshift({t:"Uber em novembro: R$ 780 só no Carrefour, mais o débito no Nubank. O plano não tem Uber a partir de janeiro. Decidir um limite por mês",done:false});
+  }
+  if(d.fixes.indexOf("2026-11-29d")<0){
+    d.fixes.push("2026-11-29d");
+    d.todo=d.todo.filter(function(t){ return !/Confirmar o salário: o extrato mostra/.test(t.t) && !/Pix de R\$ 980 para Alan/.test(t.t) && !/Confirmar se ZP Alan/.test(t.t); });
+    d.todo.unshift({t:"Salário confirmado: R$ 2.900. O resto do depósito (R$ 793,60) é do plano de saúde",done:true});
+    d.todo.unshift({t:"Alan: tudo pago, sem dívida. As parcelas “ZP Alan” no cartão da Caixa (R$ 536,65) seguem até março",done:true});
+    d.todo=d.todo.filter(function(t){ return !/Petlove apareceu 2 vezes/.test(t.t); });
+    d.todo.unshift({t:"Dia 01/12: resolver a Petlove (cobrou R$ 71,92 e R$ 80,91). Se não resolver, cancelar e apagar a Petlove do Carrefour a partir de janeiro (economia de R$ 71,92 por mês)",done:false});
+    d.notes.push({k:"Salário e plano de saúde",v:2900,obs:"O depósito de R$ 3.693,60 inclui R$ 793,60 do plano de saúde. O plano usa só R$ 2.900 como renda."});
+  }
+  if(d.fixes.indexOf("2026-11-29e")<0){
+    d.fixes.push("2026-11-29e");
+    var N9=d.months.length, dz9=Math.max(0,d.months.indexOf("Dez/26")), jn9=d.months.indexOf("Jan/27"); if(jn9<0) jn9=dz9+1;
+    var z9=function(){ var a=[]; for(var i=0;i<N9;i++) a.push(0); return a; };
+    if(!d.accounts.find(function(a){return a.id==="transporte";})){
+      var vu=z9(); for(var i=jn9;i<N9;i++) vu[i]=200;
+      var tr={id:"transporte",name:"Transporte",kind:"contas",color:"cyan",due:"Limite de Uber: R$ 200 por mês",note:"Use o Uber no Nubank, nunca no cartão do pai. Se passar do limite, o app avisa.",pg:[],
+        items:[{date:"Todo mês",name:"Uber (limite do mês)",type:"Limite · R$ 200 por mês",v:vu,pg:[]}]};
+      var at=d.accounts.findIndex(function(a){return a.id==="saude";}); if(at<0) d.accounts.push(tr); else d.accounts.splice(at,0,tr);
+    }
+    var car9=d.accounts.find(function(a){return a.id==="carrefour";});
+    if(car9){ [["28/11","Uber",18.46],["28/11","Uber",25.47]].forEach(function(r){ var v=z9(); v[dz9]=r[2]; car9.items.unshift({date:r[0],name:r[1],type:"À vista · confirmar em qual cartão caiu",v:v,pg:[]}); }); }
+    d.todo=d.todo.filter(function(t){ return !/^Uber em novembro/.test(t.t) && !/^Uber: em novembro/.test(t.t); });
+    d.todo.unshift({t:"Trocar a forma de pagamento do app Uber para o Nubank (sair do cartão do pai)",done:false});
+  }
+  if(d.fixes.indexOf("2026-11-29f")<0){
+    d.fixes.push("2026-11-29f");
+    var N10=d.months.length, ix10=function(l,f){ var i=d.months.indexOf(l); return i<0?f:i; };
+    var jn10=ix10("Jan/27",1), fv10=ix10("Fev/27",2), mr10=ix10("Mar/27",3), ab10=ix10("Abr/27",4), jl10=ix10("Jul/27",7);
+    var nu10=d.accounts.find(function(a){return a.id==="nubank";}), pd10=null, from10=null;
+    d.accounts.forEach(function(a){ a.items.forEach(function(it){ if(/pandora/i.test(it.name)){ pd10=it; from10=a; } }); });
+    if(pd10 && nu10){
+      for(var i=0;i<N10;i++) pd10.v[i]=(i>=fv10 && i<fv10+10)?280:0;
+      pd10.name="Pandora (R$ 2.800)"; pd10.date="Dez/26"; pd10.type="Parcelado em 10x no Nubank · passar depois do fechamento de dezembro";
+      if(from10!==nu10){ from10.items.splice(from10.items.indexOf(pd10),1); nu10.items.unshift(pd10); }
+    }
+    var dv10=d.accounts.find(function(a){return a.id==="dividas";}); if(dv10 && !dv10.items.length) d.accounts.splice(d.accounts.indexOf(dv10),1);
+    d.accounts.forEach(function(a){
+      if(a.id==="reserva") a.items.forEach(function(it){ for(var i=0;i<N10;i++) it.v[i]= i===jn10?100:(i===fv10?50:(i===mr10?100:(i>=ab10?300:0))); it.type="Guardar todo mês · R$ 300 a partir de abril"; });
+      if(a.id==="metas") a.items.forEach(function(it){ if(it.pg.length) return; for(var i=0;i<N10;i++) it.v[i]= i>=jl10?100:0; it.type="Meta · R$ 100 por mês a partir de julho"; it.date="A partir de jul"; });
+      if(a.id==="saude") a.items.forEach(function(it){ if(it.pg.length) return; for(var i=0;i<N10;i++) it.v[i]= i>=jl10?160:0; it.type="Recorrente · a partir de julho (antes, se cortar assinaturas)"; });
+    });
+    d.todo=d.todo.filter(function(t){ return !/^Pandora: negociar/.test(t.t); });
+    d.todo.unshift({t:"Pandora: passar no Nubank em 10x DEPOIS do fechamento da fatura de dezembro (veja a “melhor data de compra” no app do Nubank). Assim a 1ª parcela cai em fevereiro. Conferir se tem R$ 2.800 de limite",done:false});
+    d.todo.unshift({t:"Spotify fica (a Alexa não toca YouTube Music). GPT é pago? Se for, lançar no plano",done:false});
   }
   return d;
 }
@@ -622,7 +724,7 @@ function renderCartoes(){
       : '<div class="sub">Pagas: '+st.np+' de '+st.n+' · falta '+money(r2(st.tot-st.pd))+'. Toque no quadradinho de cada conta quando pagar.</div>'));
   $("v-cartoes").innerHTML=
     '<div class="seg" role="group" aria-label="Escolher conta">'+seg+'</div>'+
-    '<div class="panel cardhead"><div class="headrow"><span class="label">'+esc(a.name)+(a.kind==="cartao"?' · fatura de ':(a.kind==="metas"?' · guardar em ':' · gastos de '))+esc(S.months[m])+'</span><button class="linkbtn" data-act="editacc">Editar</button></div>'+
+    '<div class="panel cardhead"><div class="headrow"><span class="label">'+esc(a.name)+(a.kind==="cartao"?' · fatura de ':(a.kind==="metas"?' · guardar em ':' · gastos de '))+esc(S.months[m])+'</span><span style="display:flex;gap:6px">'+(a.kind==="cartao"?'<button class="linkbtn" data-act="importcsv">Importar CSV</button>':'')+'<button class="linkbtn" data-act="editacc">Editar</button></span></div>'+
       '<div class="big num">'+money(tot)+'</div>'+
       '<div class="sub">'+esc(a.due)+(next!==null?' · próximo mês: <b class="num">'+money(next)+'</b>':'')+'</div>'+
       (a.note?'<div class="sub" style="font-size:12px">'+esc(a.note)+'</div>':'')+payUI+
@@ -864,6 +966,81 @@ function openAcc(idx){
     closeSheet(); changed();
   };
 }
+function normName(s){ return String(s||"").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/\s*-\s*parcela\s*\d+\s*\/\s*\d+/,"").replace(/[^a-z0-9 ]/g," ").trim(); }
+function firstTok(s){ var t=normName(s).split(/\s+/).filter(function(w){return w.length>2 && w!=="cappta";}); return t[0]||normName(s); }
+function parseCsvText(txt){
+  var lines=txt.replace(/\r/g,"").split("\n").filter(function(l){return l.trim();}), rows=[];
+  var split=function(l){ var out=[],cur="",q=false; for(var i=0;i<l.length;i++){ var c=l[i]; if(c==='"'){ q=!q; continue; } if((c===","||c===";")&&!q){ out.push(cur); cur=""; } else cur+=c; } out.push(cur); return out.map(function(x){return x.trim();}); };
+  var head=split(lines[0]).map(function(x){return x.toLowerCase();});
+  var iD=head.findIndex(function(x){return /date|data/.test(x);}), iT=head.findIndex(function(x){return /title|descri|lan/.test(x);}), iA=head.findIndex(function(x){return /amount|valor/.test(x);});
+  if(iD<0||iT<0||iA<0) return null;
+  lines.slice(1).forEach(function(l){ var c=split(l); if(c.length<3) return;
+    var raw=c[iA].replace(/\s/g,""); var v = raw.indexOf(",")>=0 ? parseFloat(raw.replace(/\./g,"").replace(",",".")) : parseFloat(raw);
+    if(!isFinite(v)) return;
+    var dt=c[iD], dm=dt; var mm=dt.match(/(\d{4})-(\d{2})-(\d{2})/); if(mm) dm=mm[3]+"/"+mm[2]; var mb=dt.match(/^(\d{2})\/(\d{2})/); if(mb) dm=mb[1]+"/"+mb[2];
+    rows.push({date:dm,title:c[iT],v:r2(v)}); });
+  return rows;
+}
+function readCsv(file){
+  var rd=new FileReader();
+  rd.onload=function(){
+    var rows=parseCsvText(String(rd.result||""));
+    if(!rows||!rows.length){ openMsg("Não consegui ler esse arquivo","Use o CSV que o banco exporta, com as colunas data, descrição e valor."); return; }
+    var guess=sel, fm=(file.name||"").match(/(\d{4})-(\d{2})-\d{2}/);
+    if(fm){ var lbl=MN[+fm[2]-1]+"/"+fm[1].slice(2); var gi=S.months.indexOf(lbl); if(gi>=0) guess=gi; }
+    openImport(curAcc(), rows, guess);
+  };
+  rd.readAsText(file);
+}
+function openMsg(t,s){ var sh=$("sheet"); sh.innerHTML='<div class="sheet" role="dialog" aria-modal="true"><h2>'+esc(t)+'</h2><p class="sub" style="margin:0">'+esc(s)+'</p><div class="actions"><button type="button" class="btn primary" id="m-ok">Ok</button></div></div>'; sh.hidden=false; $("m-ok").onclick=closeSheet; }
+function openImport(a, rows, m){
+  var sh=$("sheet");
+  function classify(mi){
+    return rows.map(function(r){
+      var pay=/pagamento recebido|pagamento de fatura|pagamento efetuado/i.test(r.title);
+      var par=r.title.match(/parcela\s*(\d+)\s*\/\s*(\d+)/i);
+      var dup=a.items.some(function(it){ return Math.abs((+it.v[mi]||0)-r.v)<0.011 && (firstTok(it.name)===firstTok(r.title) || it.date===r.date); });
+      return {r:r,pay:pay,par:par,dup:dup};
+    });
+  }
+  function draw(){
+    var mi=+$("imp-m").value, cl=classify(mi), novos=0, tot=0;
+    $("imp-list").innerHTML=cl.map(function(o,i){
+      var st = o.pay ? "Pagamento da fatura anterior · não entra como gasto" : (o.dup ? "Já está no app" : (o.par ? "Parcela "+o.par[1]+" de "+o.par[2]+" · preenche os próximos meses" : "Novo"));
+      var on = !o.pay && !o.dup; if(on){ novos++; tot+=o.r.v; }
+      return '<label class="imp"><input type="checkbox" data-imp="'+i+'"'+(on?' checked':'')+(o.pay?' disabled':'')+'><span class="t">'+esc(o.r.title)+'</span><span class="num" style="font-weight:700">'+money(o.r.v)+'</span><span class="s">'+esc(o.r.date)+' · '+esc(st)+'</span></label>';
+    }).join("");
+    $("imp-sum").textContent = novos ? novos+" lançamento"+(novos>1?"s novos":" novo")+" · "+money(r2(tot)) : "Nada novo para importar.";
+    var hasPay=cl.some(function(o){return o.pay;});
+    $("imp-paybox").hidden=!(hasPay && mi>0);
+    if(mi>0) $("imp-paylbl").textContent="Marcar a fatura de "+S.months[mi-1]+" como paga";
+  }
+  sh.innerHTML='<form class="sheet" id="impform" role="dialog" aria-modal="true" aria-labelledby="sheet-i">'+
+    '<h2 id="sheet-i">Importar fatura · '+esc(a.name)+'</h2>'+
+    '<div class="field"><span class="label">Essa fatura vence em</span><select id="imp-m">'+S.months.map(function(mn,i){ return '<option value="'+i+'"'+(i===m?' selected':'')+'>'+esc(mn)+'</option>'; }).join("")+'</select></div>'+
+    '<div class="preview" id="imp-sum"></div>'+
+    '<div class="implist" id="imp-list"></div>'+
+    '<label class="toggle" id="imp-paybox" hidden><input type="checkbox" id="imp-pay" checked> <span id="imp-paylbl"></span></label>'+
+    '<span class="sub">O app não repete o que já está lançado. Confira os marcados e toque em Importar.</span>'+
+    '<div class="actions"><button type="button" class="btn" id="imp-cancel">Cancelar</button><button type="submit" class="btn primary">Importar</button></div></form>';
+  sh.hidden=false; draw();
+  $("imp-m").onchange=draw; $("imp-cancel").onclick=closeSheet;
+  $("impform").onsubmit=function(ev){
+    ev.preventDefault();
+    var mi=+$("imp-m").value, cl=classify(mi), N=S.months.length, added=0;
+    cl.forEach(function(o,i){
+      var cb=document.querySelector('[data-imp="'+i+'"]'); if(!cb||!cb.checked||o.pay) return;
+      var v=[]; for(var k=0;k<N;k++) v.push(0);
+      var name=o.r.title, typ="À vista · importado";
+      if(o.par){ var cur=+o.par[1], tot=+o.par[2]; for(var k=0;k<=tot-cur;k++) if(mi+k<N) v[mi+k]=o.r.v; typ="Parcela "+cur+"/"+tot+" · importado"; }
+      else v[mi]=o.r.v;
+      a.items.unshift({date:o.r.date,name:name,type:typ,v:v,pg:[]}); added++;
+    });
+    if(!$("imp-paybox").hidden && $("imp-pay").checked && mi>0 && a.kind==="cartao" && a.pg.indexOf(mi-1)<0) a.pg.push(mi-1);
+    sel=mi; closeSheet(); changed();
+    openMsg(added?"Fatura importada":"Nada novo", added? added+" lançamento"+(added>1?"s entraram":" entrou")+" em "+a.name+", na fatura de "+S.months[mi]+"." : "Tudo dessa fatura já estava no app.");
+  };
+}
 function closeSheet(){ var sh=$("sheet"); sh.hidden=true; sh.innerHTML=""; }
 
 // ---------- eventos ----------
@@ -891,6 +1068,7 @@ document.addEventListener("click",function(e){
     if(act==="gasto"){ var g=S.accounts.find(function(x){return x.kind==="contas";})||curAcc(); openItem(g.id,null); }
     if(act==="newacc") openAcc(null);
     if(act==="editacc") openAcc(S.accounts.indexOf(curAcc()));
+    if(act==="importcsv") $("csvfile").click();
     return;
   }
   if(t.dataset.tab){ tab=t.dataset.tab; render(); window.scrollTo(0,0); return; }
@@ -903,6 +1081,7 @@ document.addEventListener("click",function(e){
 document.addEventListener("change",function(e){
   var t=e.target;
   if(t.id==="hz"){ hideZero=t.checked; render(); return; }
+  if(t.id==="csvfile"){ if(t.files&&t.files[0]) readCsv(t.files[0]); t.value=""; return; }
   if(t.id==="importfile"){ if(t.files&&t.files[0]) importFile(t.files[0], $("imp-msg")); t.value=""; return; }
   if(t.dataset.accname!=null){ S.accounts[+t.dataset.accname].name=t.value.trim()||"Sem nome"; changed(); return; }
   if(t.dataset.accdue!=null){ S.accounts[+t.dataset.accdue].due=t.value.trim(); changed(); return; }
